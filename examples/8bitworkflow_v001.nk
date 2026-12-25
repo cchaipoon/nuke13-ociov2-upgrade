@@ -1,0 +1,237 @@
+﻿#! C:/Program Files/Nuke13.0v2/nuke-13.0.2.dll -nx
+version 13.0 v2
+define_window_layout_xml {<?xml version="1.0" encoding="UTF-8"?>
+<layout version="1.0">
+    <window x="0" y="0" w="1919" h="1022" screen="0">
+        <splitter orientation="1">
+            <split size="40"/>
+            <dock id="" hideTitles="1" activePageId="Toolbar.1">
+                <page id="Toolbar.1"/>
+            </dock>
+            <split size="640" stretch="1"/>
+            <splitter orientation="2">
+                <split size="573"/>
+                <dock id="" activePageId="Properties.1">
+                    <page id="Properties.1"/>
+                </dock>
+                <split size="404"/>
+                <dock id="" activePageId="DAG.1" focus="true">
+                    <page id="DAG.1"/>
+                </dock>
+            </splitter>
+            <split size="1231"/>
+            <splitter orientation="2">
+                <split size="744"/>
+                <dock id="" activePageId="Viewer.1">
+                    <page id="uk.co.thefoundry.backgroundrenderview.1"/>
+                    <page id="Viewer.1"/>
+                </dock>
+                <split size="233"/>
+                <dock id="" activePageId="Curve Editor.1">
+                    <page id="Curve Editor.1"/>
+                    <page id="DopeSheet.1"/>
+                </dock>
+            </splitter>
+        </splitter>
+    </window>
+</layout>
+}
+Root {
+ inputs 0
+ name ./8bitworkflow_v001.nk
+ frame 677
+ last_frame 1317
+ lock_range true
+ format "2048 1556 0 0 2048 1556 1 2K_Super_35(full-ap)"
+ proxy_type scale
+ proxy_format "1024 778 0 0 1024 778 1 1K_Super_35(full-ap)"
+ colorManagement Nuke
+ workingSpaceLUT linear
+ monitorLut sRGB
+ monitorOutLUT rec709
+ int8Lut sRGB
+ int16Lut sRGB
+ logLut Cineon
+ floatLut linear
+ addUserKnob {20 ociov2_tab l "OCIOv2 Color"}
+ addUserKnob {4 ociov2_preset l "OCIO config" t "Select a Nuke 17 Foundry OCIO config, OCIO 2.6 built-in ACES 2.1 config, or 'custom'." M {fn-nuke_cg-config-v3.0.0_aces-v2.0_ocio-v2.4 fn-nuke_studio-config-v3.0.0_aces-v2.0_ocio-v2.4 fn-nuke_cg-config-v2.2.0_aces-v1.3_ocio-v2.4 fn-nuke_studio-config-v2.2.0_aces-v1.3_ocio-v2.4 studio-config-v5.0.0_aces-v2.1_ocio-v2.6 cg-config-v5.0.0_aces-v2.1_ocio-v2.6 studio-config-v4.0.0_aces-v2.0_ocio-v2.5 cg-config-v4.0.0_aces-v2.0_ocio-v2.5 custom}}
+ ociov2_preset studio-config-v5.0.0_aces-v2.1_ocio-v2.6
+ addUserKnob {22 ociov2_reload_btn l "Reload Config" -STARTLINE T "import ocionuke_v2; ocionuke_v2.config.apply_root_settings(force_reload=True, reset_to_config_defaults=True)"}
+ addUserKnob {2 ociov2_custom_config l "custom OCIO config" +DISABLED}
+ addUserKnob {26 ociov2_version l "OCIO config Version" T v2.6}
+ addUserKnob {1 ociov2_config l "resolved URI" +HIDDEN}
+ ociov2_config ocio://studio-config-latest
+ addUserKnob {26 ociov2_div2 l "default LUT settings"}
+ addUserKnob {4 ociov2_working_space l "working space" M {"aces_interchange (ACES2065-1)" "cie_xyz_d65_interchange (CIE XYZ-D65 - Display-referred)" "color_picking (sRGB Encoded Rec.709 (sRGB))" "color_timing (ACEScct)" "compositing_log (ACEScct)" "data (Raw)" "matte_paint (ACEScct)" "scene_linear (ACEScg)" "texture_paint (sRGB Encoded Rec.709 (sRGB))" "sRGB - Display" "Gamma 2.2 Rec.709 - Display" "Display P3 - Display" "Display P3 HDR - Display" "Gamma 2.6 P3-D65 - Display" "Rec.1886 Rec.709 - Display" "Rec.2100-HLG - Display" "Rec.2100-PQ - Display" "ST2084-P3-D65 - Display" ACES2065-1 ACEScc ACEScct ACEScg ADX10 ADX16 "Apple Log" "Apple Log 2" "Linear Apple Wide Gamut" "ARRI LogC3 (EI800)" "Linear ARRI Wide Gamut 3" "ARRI LogC4" "Linear ARRI Wide Gamut 4" "BMDFilm WideGamut Gen5" "Linear BMD WideGamut Gen5" "DaVinci Intermediate WideGamut" "Linear DaVinci WideGamut" "CanonLog2 CinemaGamut D55" "Linear CinemaGamut D55" "CanonLog3 CinemaGamut D55" "D-Log D-Gamut" "Linear D-Gamut" "V-Log V-Gamut" "Linear V-Gamut" "Log3G10 REDWideGamutRGB" "Linear REDWideGamutRGB" "S-Log3 S-Gamut3" "S-Log3 S-Gamut3.Cine" "S-Log3 Venice S-Gamut3" "S-Log3 Venice S-Gamut3.Cine" "Linear S-Gamut3" "Linear S-Gamut3.Cine" "Linear Venice S-Gamut3" "Linear Venice S-Gamut3.Cine" "sRGB Encoded Rec.709 (sRGB)" "Gamma 1.8 Encoded Rec.709" "Gamma 2.2 Encoded Rec.709" "Gamma 2.4 Encoded Rec.709" "Camera Rec.709" "sRGB Encoded P3-D65" "Gamma 2.2 Encoded AdobeRGB" "sRGB Encoded AP1" "Gamma 2.2 Encoded AP1" "Linear AdobeRGB" "Linear P3-D65" "Linear Rec.2020" "Linear Rec.709 (sRGB)" Raw}}
+ ociov2_working_space "scene_linear (ACEScg)"
+ addUserKnob {4 ociov2_thumbnails l Thumbnails M {"ACES 2.0 - SDR 100 nits (Rec.709) (sRGB - Display)" "Un-tone-mapped (sRGB - Display)" "Video (colorimetric) (sRGB - Display)" "Raw (sRGB - Display)" "ACES 2.0 - SDR 100 nits (P3 D65) (Display P3 - Display)" "Un-tone-mapped (Display P3 - Display)" "Video (colorimetric) (Display P3 - Display)" "Raw (Display P3 - Display)" "ACES 2.0 - HDR 1000 nits (P3 D65) (Display P3 HDR - Display)" "ACES 2.0 - SDR 100 nits (Rec.709) (Display P3 HDR - Display)" "Un-tone-mapped (Display P3 HDR - Display)" "Video (colorimetric) (Display P3 HDR - Display)" "Raw (Display P3 HDR - Display)" "ACES 2.0 - SDR 100 nits (Rec.709) (Gamma 2.2 Rec.709 - Display)" "Un-tone-mapped (Gamma 2.2 Rec.709 - Display)" "Video (colorimetric) (Gamma 2.2 Rec.709 - Display)" "Raw (Gamma 2.2 Rec.709 - Display)" "ACES 2.0 - SDR 100 nits (P3 D65) (Gamma 2.6 P3-D65 - Display)" "ACES 2.0 - SDR 100 nits (Rec.709) (Gamma 2.6 P3-D65 - Display)" "Un-tone-mapped (Gamma 2.6 P3-D65 - Display)" "Video (colorimetric) (Gamma 2.6 P3-D65 - Display)" "Raw (Gamma 2.6 P3-D65 - Display)" "ACES 2.0 - SDR 100 nits (Rec.709) (Rec.1886 Rec.709 - Display)" "Un-tone-mapped (Rec.1886 Rec.709 - Display)" "Video (colorimetric) (Rec.1886 Rec.709 - Display)" "Raw (Rec.1886 Rec.709 - Display)" "ACES 2.0 - HDR 1000 nits (P3 D65) (Rec.2100-HLG - Display)" "Un-tone-mapped (Rec.2100-HLG - Display)" "Video (colorimetric) (Rec.2100-HLG - Display)" "Raw (Rec.2100-HLG - Display)" "ACES 2.0 - HDR 1000 nits (P3 D65) (Rec.2100-PQ - Display)" "ACES 2.0 - HDR 1000 nits (Rec.2020) (Rec.2100-PQ - Display)" "ACES 2.0 - HDR 2000 nits (P3 D65) (Rec.2100-PQ - Display)" "ACES 2.0 - HDR 2000 nits (Rec.2020) (Rec.2100-PQ - Display)" "ACES 2.0 - HDR 4000 nits (P3 D65) (Rec.2100-PQ - Display)" "ACES 2.0 - HDR 4000 nits (Rec.2020) (Rec.2100-PQ - Display)" "ACES 2.0 - HDR 500 nits (P3 D65) (Rec.2100-PQ - Display)" "ACES 2.0 - HDR 500 nits (Rec.2020) (Rec.2100-PQ - Display)" "ACES 2.0 - SDR 100 nits (Rec.709) (Rec.2100-PQ - Display)" "Un-tone-mapped (Rec.2100-PQ - Display)" "Video (colorimetric) (Rec.2100-PQ - Display)" "Raw (Rec.2100-PQ - Display)" "ACES 2.0 - HDR 1000 nits (P3 D65) (ST2084-P3-D65 - Display)" "ACES 2.0 - HDR 2000 nits (P3 D65) (ST2084-P3-D65 - Display)" "ACES 2.0 - HDR 4000 nits (P3 D65) (ST2084-P3-D65 - Display)" "ACES 2.0 - HDR 500 nits (P3 D65) (ST2084-P3-D65 - Display)" "ACES 2.0 - HDR 108 nits (P3 D65) (ST2084-P3-D65 - Display)" "ACES 2.0 - SDR 100 nits (Rec.709) (ST2084-P3-D65 - Display)" "Un-tone-mapped (ST2084-P3-D65 - Display)" "Video (colorimetric) (ST2084-P3-D65 - Display)" "Raw (ST2084-P3-D65 - Display)"}}
+ addUserKnob {4 ociov2_monitor_out l "Monitor Out" M {"ACES 2.0 - SDR 100 nits (Rec.709) (sRGB - Display)" "Un-tone-mapped (sRGB - Display)" "Video (colorimetric) (sRGB - Display)" "Raw (sRGB - Display)" "ACES 2.0 - SDR 100 nits (P3 D65) (Display P3 - Display)" "Un-tone-mapped (Display P3 - Display)" "Video (colorimetric) (Display P3 - Display)" "Raw (Display P3 - Display)" "ACES 2.0 - HDR 1000 nits (P3 D65) (Display P3 HDR - Display)" "ACES 2.0 - SDR 100 nits (Rec.709) (Display P3 HDR - Display)" "Un-tone-mapped (Display P3 HDR - Display)" "Video (colorimetric) (Display P3 HDR - Display)" "Raw (Display P3 HDR - Display)" "ACES 2.0 - SDR 100 nits (Rec.709) (Gamma 2.2 Rec.709 - Display)" "Un-tone-mapped (Gamma 2.2 Rec.709 - Display)" "Video (colorimetric) (Gamma 2.2 Rec.709 - Display)" "Raw (Gamma 2.2 Rec.709 - Display)" "ACES 2.0 - SDR 100 nits (P3 D65) (Gamma 2.6 P3-D65 - Display)" "ACES 2.0 - SDR 100 nits (Rec.709) (Gamma 2.6 P3-D65 - Display)" "Un-tone-mapped (Gamma 2.6 P3-D65 - Display)" "Video (colorimetric) (Gamma 2.6 P3-D65 - Display)" "Raw (Gamma 2.6 P3-D65 - Display)" "ACES 2.0 - SDR 100 nits (Rec.709) (Rec.1886 Rec.709 - Display)" "Un-tone-mapped (Rec.1886 Rec.709 - Display)" "Video (colorimetric) (Rec.1886 Rec.709 - Display)" "Raw (Rec.1886 Rec.709 - Display)" "ACES 2.0 - HDR 1000 nits (P3 D65) (Rec.2100-HLG - Display)" "Un-tone-mapped (Rec.2100-HLG - Display)" "Video (colorimetric) (Rec.2100-HLG - Display)" "Raw (Rec.2100-HLG - Display)" "ACES 2.0 - HDR 1000 nits (P3 D65) (Rec.2100-PQ - Display)" "ACES 2.0 - HDR 1000 nits (Rec.2020) (Rec.2100-PQ - Display)" "ACES 2.0 - HDR 2000 nits (P3 D65) (Rec.2100-PQ - Display)" "ACES 2.0 - HDR 2000 nits (Rec.2020) (Rec.2100-PQ - Display)" "ACES 2.0 - HDR 4000 nits (P3 D65) (Rec.2100-PQ - Display)" "ACES 2.0 - HDR 4000 nits (Rec.2020) (Rec.2100-PQ - Display)" "ACES 2.0 - HDR 500 nits (P3 D65) (Rec.2100-PQ - Display)" "ACES 2.0 - HDR 500 nits (Rec.2020) (Rec.2100-PQ - Display)" "ACES 2.0 - SDR 100 nits (Rec.709) (Rec.2100-PQ - Display)" "Un-tone-mapped (Rec.2100-PQ - Display)" "Video (colorimetric) (Rec.2100-PQ - Display)" "Raw (Rec.2100-PQ - Display)" "ACES 2.0 - HDR 1000 nits (P3 D65) (ST2084-P3-D65 - Display)" "ACES 2.0 - HDR 2000 nits (P3 D65) (ST2084-P3-D65 - Display)" "ACES 2.0 - HDR 4000 nits (P3 D65) (ST2084-P3-D65 - Display)" "ACES 2.0 - HDR 500 nits (P3 D65) (ST2084-P3-D65 - Display)" "ACES 2.0 - HDR 108 nits (P3 D65) (ST2084-P3-D65 - Display)" "ACES 2.0 - SDR 100 nits (Rec.709) (ST2084-P3-D65 - Display)" "Un-tone-mapped (ST2084-P3-D65 - Display)" "Video (colorimetric) (ST2084-P3-D65 - Display)" "Raw (ST2084-P3-D65 - Display)"}}
+ addUserKnob {4 ociov2_lut_8bit l "8-bit files" M {"aces_interchange (ACES2065-1)" "cie_xyz_d65_interchange (CIE XYZ-D65 - Display-referred)" "color_picking (sRGB Encoded Rec.709 (sRGB))" "color_timing (ACEScct)" "compositing_log (ACEScct)" "data (Raw)" "matte_paint (ACEScct)" "scene_linear (ACEScg)" "texture_paint (sRGB Encoded Rec.709 (sRGB))" "sRGB - Display" "Gamma 2.2 Rec.709 - Display" "Display P3 - Display" "Display P3 HDR - Display" "Gamma 2.6 P3-D65 - Display" "Rec.1886 Rec.709 - Display" "Rec.2100-HLG - Display" "Rec.2100-PQ - Display" "ST2084-P3-D65 - Display" ACES2065-1 ACEScc ACEScct ACEScg ADX10 ADX16 "Apple Log" "Apple Log 2" "Linear Apple Wide Gamut" "ARRI LogC3 (EI800)" "Linear ARRI Wide Gamut 3" "ARRI LogC4" "Linear ARRI Wide Gamut 4" "BMDFilm WideGamut Gen5" "Linear BMD WideGamut Gen5" "DaVinci Intermediate WideGamut" "Linear DaVinci WideGamut" "CanonLog2 CinemaGamut D55" "Linear CinemaGamut D55" "CanonLog3 CinemaGamut D55" "D-Log D-Gamut" "Linear D-Gamut" "V-Log V-Gamut" "Linear V-Gamut" "Log3G10 REDWideGamutRGB" "Linear REDWideGamutRGB" "S-Log3 S-Gamut3" "S-Log3 S-Gamut3.Cine" "S-Log3 Venice S-Gamut3" "S-Log3 Venice S-Gamut3.Cine" "Linear S-Gamut3" "Linear S-Gamut3.Cine" "Linear Venice S-Gamut3" "Linear Venice S-Gamut3.Cine" "sRGB Encoded Rec.709 (sRGB)" "Gamma 1.8 Encoded Rec.709" "Gamma 2.2 Encoded Rec.709" "Gamma 2.4 Encoded Rec.709" "Camera Rec.709" "sRGB Encoded P3-D65" "Gamma 2.2 Encoded AdobeRGB" "sRGB Encoded AP1" "Gamma 2.2 Encoded AP1" "Linear AdobeRGB" "Linear P3-D65" "Linear Rec.2020" "Linear Rec.709 (sRGB)" Raw}}
+ ociov2_lut_8bit "matte_paint (ACEScct)"
+ addUserKnob {4 ociov2_lut_16bit l "16-bit files" M {"aces_interchange (ACES2065-1)" "cie_xyz_d65_interchange (CIE XYZ-D65 - Display-referred)" "color_picking (sRGB Encoded Rec.709 (sRGB))" "color_timing (ACEScct)" "compositing_log (ACEScct)" "data (Raw)" "matte_paint (ACEScct)" "scene_linear (ACEScg)" "texture_paint (sRGB Encoded Rec.709 (sRGB))" "sRGB - Display" "Gamma 2.2 Rec.709 - Display" "Display P3 - Display" "Display P3 HDR - Display" "Gamma 2.6 P3-D65 - Display" "Rec.1886 Rec.709 - Display" "Rec.2100-HLG - Display" "Rec.2100-PQ - Display" "ST2084-P3-D65 - Display" ACES2065-1 ACEScc ACEScct ACEScg ADX10 ADX16 "Apple Log" "Apple Log 2" "Linear Apple Wide Gamut" "ARRI LogC3 (EI800)" "Linear ARRI Wide Gamut 3" "ARRI LogC4" "Linear ARRI Wide Gamut 4" "BMDFilm WideGamut Gen5" "Linear BMD WideGamut Gen5" "DaVinci Intermediate WideGamut" "Linear DaVinci WideGamut" "CanonLog2 CinemaGamut D55" "Linear CinemaGamut D55" "CanonLog3 CinemaGamut D55" "D-Log D-Gamut" "Linear D-Gamut" "V-Log V-Gamut" "Linear V-Gamut" "Log3G10 REDWideGamutRGB" "Linear REDWideGamutRGB" "S-Log3 S-Gamut3" "S-Log3 S-Gamut3.Cine" "S-Log3 Venice S-Gamut3" "S-Log3 Venice S-Gamut3.Cine" "Linear S-Gamut3" "Linear S-Gamut3.Cine" "Linear Venice S-Gamut3" "Linear Venice S-Gamut3.Cine" "sRGB Encoded Rec.709 (sRGB)" "Gamma 1.8 Encoded Rec.709" "Gamma 2.2 Encoded Rec.709" "Gamma 2.4 Encoded Rec.709" "Camera Rec.709" "sRGB Encoded P3-D65" "Gamma 2.2 Encoded AdobeRGB" "sRGB Encoded AP1" "Gamma 2.2 Encoded AP1" "Linear AdobeRGB" "Linear P3-D65" "Linear Rec.2020" "Linear Rec.709 (sRGB)" Raw}}
+ ociov2_lut_16bit "texture_paint (sRGB Encoded Rec.709 (sRGB))"
+ addUserKnob {4 ociov2_lut_log l "log files" M {"aces_interchange (ACES2065-1)" "cie_xyz_d65_interchange (CIE XYZ-D65 - Display-referred)" "color_picking (sRGB Encoded Rec.709 (sRGB))" "color_timing (ACEScct)" "compositing_log (ACEScct)" "data (Raw)" "matte_paint (ACEScct)" "scene_linear (ACEScg)" "texture_paint (sRGB Encoded Rec.709 (sRGB))" "sRGB - Display" "Gamma 2.2 Rec.709 - Display" "Display P3 - Display" "Display P3 HDR - Display" "Gamma 2.6 P3-D65 - Display" "Rec.1886 Rec.709 - Display" "Rec.2100-HLG - Display" "Rec.2100-PQ - Display" "ST2084-P3-D65 - Display" ACES2065-1 ACEScc ACEScct ACEScg ADX10 ADX16 "Apple Log" "Apple Log 2" "Linear Apple Wide Gamut" "ARRI LogC3 (EI800)" "Linear ARRI Wide Gamut 3" "ARRI LogC4" "Linear ARRI Wide Gamut 4" "BMDFilm WideGamut Gen5" "Linear BMD WideGamut Gen5" "DaVinci Intermediate WideGamut" "Linear DaVinci WideGamut" "CanonLog2 CinemaGamut D55" "Linear CinemaGamut D55" "CanonLog3 CinemaGamut D55" "D-Log D-Gamut" "Linear D-Gamut" "V-Log V-Gamut" "Linear V-Gamut" "Log3G10 REDWideGamutRGB" "Linear REDWideGamutRGB" "S-Log3 S-Gamut3" "S-Log3 S-Gamut3.Cine" "S-Log3 Venice S-Gamut3" "S-Log3 Venice S-Gamut3.Cine" "Linear S-Gamut3" "Linear S-Gamut3.Cine" "Linear Venice S-Gamut3" "Linear Venice S-Gamut3.Cine" "sRGB Encoded Rec.709 (sRGB)" "Gamma 1.8 Encoded Rec.709" "Gamma 2.2 Encoded Rec.709" "Gamma 2.4 Encoded Rec.709" "Camera Rec.709" "sRGB Encoded P3-D65" "Gamma 2.2 Encoded AdobeRGB" "sRGB Encoded AP1" "Gamma 2.2 Encoded AP1" "Linear AdobeRGB" "Linear P3-D65" "Linear Rec.2020" "Linear Rec.709 (sRGB)" Raw}}
+ ociov2_lut_log "compositing_log (ACEScct)"
+ addUserKnob {4 ociov2_lut_float l "float files" M {"aces_interchange (ACES2065-1)" "cie_xyz_d65_interchange (CIE XYZ-D65 - Display-referred)" "color_picking (sRGB Encoded Rec.709 (sRGB))" "color_timing (ACEScct)" "compositing_log (ACEScct)" "data (Raw)" "matte_paint (ACEScct)" "scene_linear (ACEScg)" "texture_paint (sRGB Encoded Rec.709 (sRGB))" "sRGB - Display" "Gamma 2.2 Rec.709 - Display" "Display P3 - Display" "Display P3 HDR - Display" "Gamma 2.6 P3-D65 - Display" "Rec.1886 Rec.709 - Display" "Rec.2100-HLG - Display" "Rec.2100-PQ - Display" "ST2084-P3-D65 - Display" ACES2065-1 ACEScc ACEScct ACEScg ADX10 ADX16 "Apple Log" "Apple Log 2" "Linear Apple Wide Gamut" "ARRI LogC3 (EI800)" "Linear ARRI Wide Gamut 3" "ARRI LogC4" "Linear ARRI Wide Gamut 4" "BMDFilm WideGamut Gen5" "Linear BMD WideGamut Gen5" "DaVinci Intermediate WideGamut" "Linear DaVinci WideGamut" "CanonLog2 CinemaGamut D55" "Linear CinemaGamut D55" "CanonLog3 CinemaGamut D55" "D-Log D-Gamut" "Linear D-Gamut" "V-Log V-Gamut" "Linear V-Gamut" "Log3G10 REDWideGamutRGB" "Linear REDWideGamutRGB" "S-Log3 S-Gamut3" "S-Log3 S-Gamut3.Cine" "S-Log3 Venice S-Gamut3" "S-Log3 Venice S-Gamut3.Cine" "Linear S-Gamut3" "Linear S-Gamut3.Cine" "Linear Venice S-Gamut3" "Linear Venice S-Gamut3.Cine" "sRGB Encoded Rec.709 (sRGB)" "Gamma 1.8 Encoded Rec.709" "Gamma 2.2 Encoded Rec.709" "Gamma 2.4 Encoded Rec.709" "Camera Rec.709" "sRGB Encoded P3-D65" "Gamma 2.2 Encoded AdobeRGB" "sRGB Encoded AP1" "Gamma 2.2 Encoded AP1" "Linear AdobeRGB" "Linear P3-D65" "Linear Rec.2020" "Linear Rec.709 (sRGB)" Raw}}
+ ociov2_lut_float "scene_linear (ACEScg)"
+ addUserKnob {6 ociov2_all_displays_in_viewer l "show all displays in Viewer menu" +STARTLINE}
+}
+Group {
+ inputs 0
+ name ReadOCIOv2_1
+ knobChanged "import nuke, ocionuke_v2\nn = nuke.thisNode()\nk = nuke.thisKnob()\nif k:\n    name = k.name()\n    if name == \"file\":\n        fp = k.value()\n        if fp:\n            cs = ocionuke_v2.config.parse_colorspace_from_filepath(fp)\n            if cs and n.knob(\"input_transform\"):\n                vals = list(n.knob(\"input_transform\").values())\n                for v in vals:\n                    if v == cs or v.endswith(\"/\" + cs):\n                        n.knob(\"input_transform\").setValue(v)\n                        break\n            with n:\n                cs_node = nuke.toNode(\"OCIOv2_In\")\n                if cs_node and cs:\n                    cs_node.knob(\"in_colorspace_name\").setValue(cs)\n    elif name == \"input_transform\":\n        val = k.value()\n        raw_cs = val.split(\"/\")\[-1] if \"/\" in val else val\n        with n:\n            cs_node = nuke.toNode(\"OCIOv2_In\")\n            if cs_node:\n                cs_node.knob(\"in_colorspace_name\").setValue(raw_cs)\n    elif name == \"raw\":\n        with n:\n            sw = nuke.toNode(\"RawSwitch\")\n            if sw:\n                sw.knob(\"which\").setValue(1 if k.value() else 0)"
+ tile_color 0xa08850ff
+ label "\[file tail \[value file]]\n(\[if \{\[value raw]\} \{return \"raw\"\} \{return \[lindex \[split \[value input_transform] /] end]\}])"
+ selected true
+ xpos -275
+ ypos -158
+ addUserKnob {20 read_tab l "Read (OCIOv2)"}
+ addUserKnob {41 file T InternalRead.file}
+ addUserKnob {41 format T InternalRead.format}
+ addUserKnob {41 first T InternalRead.first}
+ addUserKnob {41 before -STARTLINE T InternalRead.before}
+ addUserKnob {41 last -STARTLINE T InternalRead.last}
+ addUserKnob {41 after -STARTLINE T InternalRead.after}
+ addUserKnob {41 frame_mode T InternalRead.frame_mode}
+ addUserKnob {41 origfirst T InternalRead.origfirst}
+ addUserKnob {41 origlast -STARTLINE T InternalRead.origlast}
+ addUserKnob {41 on_error T InternalRead.on_error}
+ addUserKnob {41 reload -STARTLINE T InternalRead.reload}
+ addUserKnob {68 input_transform l "Input Transform" t "OCIO v2 input color space (auto-detected via OCIO v2 File Rules / Nuke 17 defaults)." M {"Display/sRGB - Display" "Display/Gamma 2.2 Rec.709 - Display" "Display/Display P3 - Display" "Display/Display P3 HDR - Display" "Display/Gamma 2.6 P3-D65 - Display" "Display/Rec.1886 Rec.709 - Display" "Display/Rec.2100-HLG - Display" "Display/Rec.2100-PQ - Display" "Display/ST2084-P3-D65 - Display" ACES/ACES2065-1 ACES/ACEScc ACES/ACEScct ACES/ACEScg ACES/ADX10 ACES/ADX16 "Input/Apple/Apple Log" "Input/Apple/Apple Log 2" "Input/Apple/Linear Apple Wide Gamut" "Input/ARRI/ARRI LogC3 (EI800)" "Input/ARRI/Linear ARRI Wide Gamut 3" "Input/ARRI/ARRI LogC4" "Input/ARRI/Linear ARRI Wide Gamut 4" "Input/BlackmagicDesign/BMDFilm WideGamut Gen5" "Input/BlackmagicDesign/Linear BMD WideGamut Gen5" "Input/BlackmagicDesign/DaVinci Intermediate WideGamut" "Input/BlackmagicDesign/Linear DaVinci WideGamut" "Input/Canon/CanonLog2 CinemaGamut D55" "Input/Canon/Linear CinemaGamut D55" "Input/Canon/CanonLog3 CinemaGamut D55" "Input/DJI/D-Log D-Gamut" "Input/DJI/Linear D-Gamut" "Input/Panasonic/V-Log V-Gamut" "Input/Panasonic/Linear V-Gamut" "Input/RED/Log3G10 REDWideGamutRGB" "Input/RED/Linear REDWideGamutRGB" "Input/Sony/S-Log3 S-Gamut3" "Input/Sony/S-Log3 S-Gamut3.Cine" "Input/Sony/Legacy/S-Log3 Venice S-Gamut3" "Input/Sony/Legacy/S-Log3 Venice S-Gamut3.Cine" "Input/Sony/Linear S-Gamut3" "Input/Sony/Linear S-Gamut3.Cine" "Input/Sony/Legacy/Linear Venice S-Gamut3" "Input/Sony/Legacy/Linear Venice S-Gamut3.Cine" "Utility/sRGB Encoded Rec.709 (sRGB)" "Utility/Gamma 1.8 Encoded Rec.709" "Utility/Gamma 2.2 Encoded Rec.709" "Utility/Gamma 2.4 Encoded Rec.709" "Utility/ITU/Camera Rec.709" "Utility/sRGB Encoded P3-D65" "Utility/Gamma 2.2 Encoded AdobeRGB" "Utility/sRGB Encoded AP1" "Utility/Gamma 2.2 Encoded AP1" "Utility/Linear AdobeRGB" "Utility/Linear P3-D65" "Utility/Linear Rec.2020" "Utility/Linear Rec.709 (sRGB)" Utility/Raw "Roles/aces_interchange (ACES2065-1)" "Roles/cie_xyz_d65_interchange (CIE XYZ-D65 - Display-referred)" "Roles/color_picking (sRGB Encoded Rec.709 (sRGB))" "Roles/color_timing (ACEScct)" "Roles/compositing_log (ACEScct)" "Roles/data (Raw)" "Roles/matte_paint (ACEScct)" "Roles/scene_linear (ACEScg)" "Roles/texture_paint (sRGB Encoded Rec.709 (sRGB))"}}
+ input_transform "Display/Rec.1886 Rec.709 - Display"
+ addUserKnob {41 premultiplied -STARTLINE T InternalRead.premultiplied}
+ addUserKnob {6 raw l "Raw Data" t "Bypass OCIOv2 color conversion (for data passes, mattes, normal/depth maps)." -STARTLINE}
+ raw true
+ addUserKnob {41 auto_alpha -STARTLINE T InternalRead.auto_alpha}
+}
+ Read {
+  inputs 0
+  file_type mov
+  file ./example_8bit.mp4
+  format "1920 800 0 0 1920 800 1 "
+  last 17619
+  origlast 17619
+  origset true
+  raw true
+  name InternalRead
+ }
+set N705d3c00 [stack 0]
+push $N705d3c00
+ OCIOv2ColorSpace {
+  in_colorspace {{12} "Display/sRGB - Display" "Display/Gamma 2.2 Rec.709 - Display" "Display/Display P3 - Display" "Display/Display P3 HDR - Display" "Display/Gamma 2.6 P3-D65 - Display" "Display/Rec.1886 Rec.709 - Display" "Display/Rec.2100-HLG - Display" "Display/Rec.2100-PQ - Display" "Display/ST2084-P3-D65 - Display" ACES/ACES2065-1 ACES/ACEScc ACES/ACEScct ACES/ACEScg ACES/ADX10 ACES/ADX16 "Input/Apple/Apple Log" "Input/Apple/Apple Log 2" "Input/Apple/Linear Apple Wide Gamut" "Input/ARRI/ARRI LogC3 (EI800)" "Input/ARRI/Linear ARRI Wide Gamut 3" "Input/ARRI/ARRI LogC4" "Input/ARRI/Linear ARRI Wide Gamut 4" "Input/BlackmagicDesign/BMDFilm WideGamut Gen5" "Input/BlackmagicDesign/Linear BMD WideGamut Gen5" "Input/BlackmagicDesign/DaVinci Intermediate WideGamut" "Input/BlackmagicDesign/Linear DaVinci WideGamut" "Input/Canon/CanonLog2 CinemaGamut D55" "Input/Canon/Linear CinemaGamut D55" "Input/Canon/CanonLog3 CinemaGamut D55" "Input/DJI/D-Log D-Gamut" "Input/DJI/Linear D-Gamut" "Input/Panasonic/V-Log V-Gamut" "Input/Panasonic/Linear V-Gamut" "Input/RED/Log3G10 REDWideGamutRGB" "Input/RED/Linear REDWideGamutRGB" "Input/Sony/S-Log3 S-Gamut3" "Input/Sony/S-Log3 S-Gamut3.Cine" "Input/Sony/Legacy/S-Log3 Venice S-Gamut3" "Input/Sony/Legacy/S-Log3 Venice S-Gamut3.Cine" "Input/Sony/Linear S-Gamut3" "Input/Sony/Linear S-Gamut3.Cine" "Input/Sony/Legacy/Linear Venice S-Gamut3" "Input/Sony/Legacy/Linear Venice S-Gamut3.Cine" "Utility/sRGB Encoded Rec.709 (sRGB)" "Utility/Gamma 1.8 Encoded Rec.709" "Utility/Gamma 2.2 Encoded Rec.709" "Utility/Gamma 2.4 Encoded Rec.709" "Utility/ITU/Camera Rec.709" "Utility/sRGB Encoded P3-D65" "Utility/Gamma 2.2 Encoded AdobeRGB" "Utility/sRGB Encoded AP1" "Utility/Gamma 2.2 Encoded AP1" "Utility/Linear AdobeRGB" "Utility/Linear P3-D65" "Utility/Linear Rec.2020" "Utility/Linear Rec.709 (sRGB)" Utility/Raw "Roles/aces_interchange (ACES2065-1)" "Roles/cie_xyz_d65_interchange (CIE XYZ-D65 - Display-referred)" "Roles/color_picking (sRGB Encoded Rec.709 (sRGB))" "Roles/color_timing (ACEScct)" "Roles/compositing_log (ACEScct)" "Roles/data (Raw)" "Roles/matte_paint (ACEScct)" "Roles/scene_linear (ACEScg)" "Roles/texture_paint (sRGB Encoded Rec.709 (sRGB))" "Named Transforms/Apple Log - Curve" "Named Transforms/ARRI LogC3 - Curve (EI800)" "Named Transforms/ARRI LogC4 - Curve" "Named Transforms/BMDFilm Gen5 Log - Curve" "Named Transforms/DaVinci Intermediate Log - Curve" "Named Transforms/C-Log2 - Curve" "Named Transforms/C-Log3 - Curve" "Named Transforms/D-Log - Curve" "Named Transforms/V-Log - Curve" "Named Transforms/Log3G10 - Curve" "Named Transforms/S-Log3 - Curve" "Named Transforms/sRGB - Curve" "Named Transforms/Rec.1886 - Curve" "Named Transforms/Rec.709 - Curve" "Named Transforms/ST-2084 - Curve"}
+  out_colorspace {{12} "Display/sRGB - Display" "Display/Gamma 2.2 Rec.709 - Display" "Display/Display P3 - Display" "Display/Display P3 HDR - Display" "Display/Gamma 2.6 P3-D65 - Display" "Display/Rec.1886 Rec.709 - Display" "Display/Rec.2100-HLG - Display" "Display/Rec.2100-PQ - Display" "Display/ST2084-P3-D65 - Display" ACES/ACES2065-1 ACES/ACEScc ACES/ACEScct ACES/ACEScg ACES/ADX10 ACES/ADX16 "Input/Apple/Apple Log" "Input/Apple/Apple Log 2" "Input/Apple/Linear Apple Wide Gamut" "Input/ARRI/ARRI LogC3 (EI800)" "Input/ARRI/Linear ARRI Wide Gamut 3" "Input/ARRI/ARRI LogC4" "Input/ARRI/Linear ARRI Wide Gamut 4" "Input/BlackmagicDesign/BMDFilm WideGamut Gen5" "Input/BlackmagicDesign/Linear BMD WideGamut Gen5" "Input/BlackmagicDesign/DaVinci Intermediate WideGamut" "Input/BlackmagicDesign/Linear DaVinci WideGamut" "Input/Canon/CanonLog2 CinemaGamut D55" "Input/Canon/Linear CinemaGamut D55" "Input/Canon/CanonLog3 CinemaGamut D55" "Input/DJI/D-Log D-Gamut" "Input/DJI/Linear D-Gamut" "Input/Panasonic/V-Log V-Gamut" "Input/Panasonic/Linear V-Gamut" "Input/RED/Log3G10 REDWideGamutRGB" "Input/RED/Linear REDWideGamutRGB" "Input/Sony/S-Log3 S-Gamut3" "Input/Sony/S-Log3 S-Gamut3.Cine" "Input/Sony/Legacy/S-Log3 Venice S-Gamut3" "Input/Sony/Legacy/S-Log3 Venice S-Gamut3.Cine" "Input/Sony/Linear S-Gamut3" "Input/Sony/Linear S-Gamut3.Cine" "Input/Sony/Legacy/Linear Venice S-Gamut3" "Input/Sony/Legacy/Linear Venice S-Gamut3.Cine" "Utility/sRGB Encoded Rec.709 (sRGB)" "Utility/Gamma 1.8 Encoded Rec.709" "Utility/Gamma 2.2 Encoded Rec.709" "Utility/Gamma 2.4 Encoded Rec.709" "Utility/ITU/Camera Rec.709" "Utility/sRGB Encoded P3-D65" "Utility/Gamma 2.2 Encoded AdobeRGB" "Utility/sRGB Encoded AP1" "Utility/Gamma 2.2 Encoded AP1" "Utility/Linear AdobeRGB" "Utility/Linear P3-D65" "Utility/Linear Rec.2020" "Utility/Linear Rec.709 (sRGB)" Utility/Raw "Roles/aces_interchange (ACES2065-1)" "Roles/cie_xyz_d65_interchange (CIE XYZ-D65 - Display-referred)" "Roles/color_picking (sRGB Encoded Rec.709 (sRGB))" "Roles/color_timing (ACEScct)" "Roles/compositing_log (ACEScct)" "Roles/data (Raw)" "Roles/matte_paint (ACEScct)" "Roles/scene_linear (ACEScg)" "Roles/texture_paint (sRGB Encoded Rec.709 (sRGB))" "Named Transforms/Apple Log - Curve" "Named Transforms/ARRI LogC3 - Curve (EI800)" "Named Transforms/ARRI LogC4 - Curve" "Named Transforms/BMDFilm Gen5 Log - Curve" "Named Transforms/DaVinci Intermediate Log - Curve" "Named Transforms/C-Log2 - Curve" "Named Transforms/C-Log3 - Curve" "Named Transforms/D-Log - Curve" "Named Transforms/V-Log - Curve" "Named Transforms/Log3G10 - Curve" "Named Transforms/S-Log3 - Curve" "Named Transforms/sRGB - Curve" "Named Transforms/Rec.1886 - Curve" "Named Transforms/Rec.709 - Curve" "Named Transforms/ST-2084 - Curve"}
+  in_colorspace_name "Rec.1886 Rec.709 - Display"
+  out_colorspace_name ACEScg
+  name OCIOv2_In
+ }
+ Switch {
+  inputs 2
+  which 1
+  name RawSwitch
+ }
+ Output {
+  name Output1
+ }
+end_group
+OCIOv2Display {
+ colorspace {{12} "Display/sRGB - Display" "Display/Gamma 2.2 Rec.709 - Display" "Display/Display P3 - Display" "Display/Display P3 HDR - Display" "Display/Gamma 2.6 P3-D65 - Display" "Display/Rec.1886 Rec.709 - Display" "Display/Rec.2100-HLG - Display" "Display/Rec.2100-PQ - Display" "Display/ST2084-P3-D65 - Display" ACES/ACES2065-1 ACES/ACEScc ACES/ACEScct ACES/ACEScg ACES/ADX10 ACES/ADX16 "Input/Apple/Apple Log" "Input/Apple/Apple Log 2" "Input/Apple/Linear Apple Wide Gamut" "Input/ARRI/ARRI LogC3 (EI800)" "Input/ARRI/Linear ARRI Wide Gamut 3" "Input/ARRI/ARRI LogC4" "Input/ARRI/Linear ARRI Wide Gamut 4" "Input/BlackmagicDesign/BMDFilm WideGamut Gen5" "Input/BlackmagicDesign/Linear BMD WideGamut Gen5" "Input/BlackmagicDesign/DaVinci Intermediate WideGamut" "Input/BlackmagicDesign/Linear DaVinci WideGamut" "Input/Canon/CanonLog2 CinemaGamut D55" "Input/Canon/Linear CinemaGamut D55" "Input/Canon/CanonLog3 CinemaGamut D55" "Input/DJI/D-Log D-Gamut" "Input/DJI/Linear D-Gamut" "Input/Panasonic/V-Log V-Gamut" "Input/Panasonic/Linear V-Gamut" "Input/RED/Log3G10 REDWideGamutRGB" "Input/RED/Linear REDWideGamutRGB" "Input/Sony/S-Log3 S-Gamut3" "Input/Sony/S-Log3 S-Gamut3.Cine" "Input/Sony/Legacy/S-Log3 Venice S-Gamut3" "Input/Sony/Legacy/S-Log3 Venice S-Gamut3.Cine" "Input/Sony/Linear S-Gamut3" "Input/Sony/Linear S-Gamut3.Cine" "Input/Sony/Legacy/Linear Venice S-Gamut3" "Input/Sony/Legacy/Linear Venice S-Gamut3.Cine" "Utility/sRGB Encoded Rec.709 (sRGB)" "Utility/Gamma 1.8 Encoded Rec.709" "Utility/Gamma 2.2 Encoded Rec.709" "Utility/Gamma 2.4 Encoded Rec.709" "Utility/ITU/Camera Rec.709" "Utility/sRGB Encoded P3-D65" "Utility/Gamma 2.2 Encoded AdobeRGB" "Utility/sRGB Encoded AP1" "Utility/Gamma 2.2 Encoded AP1" "Utility/Linear AdobeRGB" "Utility/Linear P3-D65" "Utility/Linear Rec.2020" "Utility/Linear Rec.709 (sRGB)" Utility/Raw "Roles/aces_interchange (ACES2065-1)" "Roles/cie_xyz_d65_interchange (CIE XYZ-D65 - Display-referred)" "Roles/color_picking (sRGB Encoded Rec.709 (sRGB))" "Roles/color_timing (ACEScct)" "Roles/compositing_log (ACEScct)" "Roles/data (Raw)" "Roles/matte_paint (ACEScct)" "Roles/scene_linear (ACEScg)" "Roles/texture_paint (sRGB Encoded Rec.709 (sRGB))"}
+ display {{0} "sRGB - Display" "Display P3 - Display" "Display P3 HDR - Display" "Gamma 2.2 Rec.709 - Display" "Gamma 2.6 P3-D65 - Display" "Rec.1886 Rec.709 - Display" "Rec.2100-HLG - Display" "Rec.2100-PQ - Display" "ST2084-P3-D65 - Display"}
+ view {{0} "ACES 2.0 - SDR 100 nits (Rec.709)" Un-tone-mapped "Video (colorimetric)" Raw}
+ invert true
+ name OCIOv2Display1
+ selected true
+ xpos -275
+ ypos -73
+}
+OCIOv2Display {
+ colorspace {{12} "Display/sRGB - Display" "Display/Gamma 2.2 Rec.709 - Display" "Display/Display P3 - Display" "Display/Display P3 HDR - Display" "Display/Gamma 2.6 P3-D65 - Display" "Display/Rec.1886 Rec.709 - Display" "Display/Rec.2100-HLG - Display" "Display/Rec.2100-PQ - Display" "Display/ST2084-P3-D65 - Display" ACES/ACES2065-1 ACES/ACEScc ACES/ACEScct ACES/ACEScg ACES/ADX10 ACES/ADX16 "Input/Apple/Apple Log" "Input/Apple/Apple Log 2" "Input/Apple/Linear Apple Wide Gamut" "Input/ARRI/ARRI LogC3 (EI800)" "Input/ARRI/Linear ARRI Wide Gamut 3" "Input/ARRI/ARRI LogC4" "Input/ARRI/Linear ARRI Wide Gamut 4" "Input/BlackmagicDesign/BMDFilm WideGamut Gen5" "Input/BlackmagicDesign/Linear BMD WideGamut Gen5" "Input/BlackmagicDesign/DaVinci Intermediate WideGamut" "Input/BlackmagicDesign/Linear DaVinci WideGamut" "Input/Canon/CanonLog2 CinemaGamut D55" "Input/Canon/Linear CinemaGamut D55" "Input/Canon/CanonLog3 CinemaGamut D55" "Input/DJI/D-Log D-Gamut" "Input/DJI/Linear D-Gamut" "Input/Panasonic/V-Log V-Gamut" "Input/Panasonic/Linear V-Gamut" "Input/RED/Log3G10 REDWideGamutRGB" "Input/RED/Linear REDWideGamutRGB" "Input/Sony/S-Log3 S-Gamut3" "Input/Sony/S-Log3 S-Gamut3.Cine" "Input/Sony/Legacy/S-Log3 Venice S-Gamut3" "Input/Sony/Legacy/S-Log3 Venice S-Gamut3.Cine" "Input/Sony/Linear S-Gamut3" "Input/Sony/Linear S-Gamut3.Cine" "Input/Sony/Legacy/Linear Venice S-Gamut3" "Input/Sony/Legacy/Linear Venice S-Gamut3.Cine" "Utility/sRGB Encoded Rec.709 (sRGB)" "Utility/Gamma 1.8 Encoded Rec.709" "Utility/Gamma 2.2 Encoded Rec.709" "Utility/Gamma 2.4 Encoded Rec.709" "Utility/ITU/Camera Rec.709" "Utility/sRGB Encoded P3-D65" "Utility/Gamma 2.2 Encoded AdobeRGB" "Utility/sRGB Encoded AP1" "Utility/Gamma 2.2 Encoded AP1" "Utility/Linear AdobeRGB" "Utility/Linear P3-D65" "Utility/Linear Rec.2020" "Utility/Linear Rec.709 (sRGB)" Utility/Raw "Roles/aces_interchange (ACES2065-1)" "Roles/cie_xyz_d65_interchange (CIE XYZ-D65 - Display-referred)" "Roles/color_picking (sRGB Encoded Rec.709 (sRGB))" "Roles/color_timing (ACEScct)" "Roles/compositing_log (ACEScct)" "Roles/data (Raw)" "Roles/matte_paint (ACEScct)" "Roles/scene_linear (ACEScg)" "Roles/texture_paint (sRGB Encoded Rec.709 (sRGB))"}
+ display {{0} "sRGB - Display" "Display P3 - Display" "Display P3 HDR - Display" "Gamma 2.2 Rec.709 - Display" "Gamma 2.6 P3-D65 - Display" "Rec.1886 Rec.709 - Display" "Rec.2100-HLG - Display" "Rec.2100-PQ - Display" "ST2084-P3-D65 - Display"}
+ view {{0} "ACES 2.0 - SDR 100 nits (Rec.709)" Un-tone-mapped "Video (colorimetric)" Raw}
+ name OCIOv2Display2
+ selected true
+ xpos -275
+ ypos 81
+}
+set N93ebf800 [stack 0]
+Group {
+ name WriteOCIOv2_1
+ knobChanged "import nuke, ocionuke_v2\nn = nuke.thisNode()\nk = nuke.thisKnob()\nif k:\n    name = k.name()\n    if name == \"file\":\n        fp = (k.value() or \"\").lower()\n        ext = fp.rsplit(\".\", 1)\[-1] if \".\" in fp else \"\"\n        if ext in (\"mov\", \"mp4\", \"png\", \"jpg\", \"jpeg\", \"tif\", \"tiff\"):\n            n.knob(\"transform_mode\").setValue(\"Display / View (Bake)\")\n        elif ext in (\"exr\", \"hdr\"):\n            n.knob(\"transform_mode\").setValue(\"ColorSpace\")\n    if name in (\"transform_mode\", \"file\"):\n        mode = n.knob(\"transform_mode\").value()\n        is_cs = (mode == \"ColorSpace\")\n        is_disp = (mode == \"Display / View (Bake)\")\n        n.knob(\"output_transform\").setVisible(is_cs)\n        n.knob(\"display\").setVisible(is_disp)\n        n.knob(\"view\").setVisible(is_disp)\n        with n:\n            sw = nuke.toNode(\"ModeSwitch\")\n            if sw:\n                sw.knob(\"which\").setValue(0 if is_cs else (1 if is_disp else 2))\n    elif name == \"output_transform\":\n        val = k.value()\n        raw_cs = val.split(\"/\")\[-1] if \"/\" in val else val\n        with n:\n            cs_node = nuke.toNode(\"OCIOv2_Out\")\n            if cs_node:\n                cs_node.knob(\"out_colorspace_name\").setValue(raw_cs)\n    elif name == \"display\":\n        disp = k.value()\n        info = ocionuke_v2.config.inspect_config()\n        views = \[]\n        for d in info.get(\"displays\", \[]):\n            if d.get(\"name\") == disp:\n                views = list(d.get(\"views\", \[]))\n                break\n        if views and n.knob(\"view\"):\n            n.knob(\"view\").setValues(views)\n            n.knob(\"view\").setValue(views\[0])\n        with n:\n            dn = nuke.toNode(\"OCIOv2_Disp\")\n            if dn:\n                dn.knob(\"display_name\").setValue(disp)\n                if views:\n                    dn.knob(\"view_name\").setValue(views\[0])\n    elif name == \"view\":\n        with n:\n            dn = nuke.toNode(\"OCIOv2_Disp\")\n            if dn:\n                dn.knob(\"view_name\").setValue(k.value())"
+ tile_color 0xc08050ff
+ label "\[file tail \[value file]]\n\[if \{\[value transform_mode] == \"ColorSpace\"\} \{return \[lindex \[split \[value output_transform] /] end]\} elseif \{\[value transform_mode] == \"Raw Data\"\} \{return \"raw\"\} \{return \"\[value view]\"\}]"
+ selected true
+ xpos -275
+ ypos 168
+ addUserKnob {20 write_tab l "Write (OCIOv2)"}
+ addUserKnob {41 channels T InternalWrite.channels}
+ addUserKnob {41 file T InternalWrite.file}
+ addUserKnob {41 file_type T InternalWrite.file_type}
+ addUserKnob {41 create_directories T InternalWrite.create_directories}
+ addUserKnob {26 ocio_div l "OCIOv2 Output Transform"}
+ addUserKnob {4 transform_mode l "transform type" M {ColorSpace "Display / View (Bake)" "Raw Data"}}
+ transform_mode "Raw Data"
+ addUserKnob {68 output_transform l "Output Transform" +HIDDEN M {"Display/sRGB - Display" "Display/Gamma 2.2 Rec.709 - Display" "Display/Display P3 - Display" "Display/Display P3 HDR - Display" "Display/Gamma 2.6 P3-D65 - Display" "Display/Rec.1886 Rec.709 - Display" "Display/Rec.2100-HLG - Display" "Display/Rec.2100-PQ - Display" "Display/ST2084-P3-D65 - Display" ACES/ACES2065-1 ACES/ACEScc ACES/ACEScct ACES/ACEScg ACES/ADX10 ACES/ADX16 "Input/Apple/Apple Log" "Input/Apple/Apple Log 2" "Input/Apple/Linear Apple Wide Gamut" "Input/ARRI/ARRI LogC3 (EI800)" "Input/ARRI/Linear ARRI Wide Gamut 3" "Input/ARRI/ARRI LogC4" "Input/ARRI/Linear ARRI Wide Gamut 4" "Input/BlackmagicDesign/BMDFilm WideGamut Gen5" "Input/BlackmagicDesign/Linear BMD WideGamut Gen5" "Input/BlackmagicDesign/DaVinci Intermediate WideGamut" "Input/BlackmagicDesign/Linear DaVinci WideGamut" "Input/Canon/CanonLog2 CinemaGamut D55" "Input/Canon/Linear CinemaGamut D55" "Input/Canon/CanonLog3 CinemaGamut D55" "Input/DJI/D-Log D-Gamut" "Input/DJI/Linear D-Gamut" "Input/Panasonic/V-Log V-Gamut" "Input/Panasonic/Linear V-Gamut" "Input/RED/Log3G10 REDWideGamutRGB" "Input/RED/Linear REDWideGamutRGB" "Input/Sony/S-Log3 S-Gamut3" "Input/Sony/S-Log3 S-Gamut3.Cine" "Input/Sony/Legacy/S-Log3 Venice S-Gamut3" "Input/Sony/Legacy/S-Log3 Venice S-Gamut3.Cine" "Input/Sony/Linear S-Gamut3" "Input/Sony/Linear S-Gamut3.Cine" "Input/Sony/Legacy/Linear Venice S-Gamut3" "Input/Sony/Legacy/Linear Venice S-Gamut3.Cine" "Utility/sRGB Encoded Rec.709 (sRGB)" "Utility/Gamma 1.8 Encoded Rec.709" "Utility/Gamma 2.2 Encoded Rec.709" "Utility/Gamma 2.4 Encoded Rec.709" "Utility/ITU/Camera Rec.709" "Utility/sRGB Encoded P3-D65" "Utility/Gamma 2.2 Encoded AdobeRGB" "Utility/sRGB Encoded AP1" "Utility/Gamma 2.2 Encoded AP1" "Utility/Linear AdobeRGB" "Utility/Linear P3-D65" "Utility/Linear Rec.2020" "Utility/Linear Rec.709 (sRGB)" Utility/Raw "Roles/aces_interchange (ACES2065-1)" "Roles/cie_xyz_d65_interchange (CIE XYZ-D65 - Display-referred)" "Roles/color_picking (sRGB Encoded Rec.709 (sRGB))" "Roles/color_timing (ACEScct)" "Roles/compositing_log (ACEScct)" "Roles/data (Raw)" "Roles/matte_paint (ACEScct)" "Roles/scene_linear (ACEScg)" "Roles/texture_paint (sRGB Encoded Rec.709 (sRGB))"}}
+ output_transform ACES/ACEScg
+ addUserKnob {4 display +HIDDEN M {"sRGB - Display" "Display P3 - Display" "Display P3 HDR - Display" "Gamma 2.2 Rec.709 - Display" "Gamma 2.6 P3-D65 - Display" "Rec.1886 Rec.709 - Display" "Rec.2100-HLG - Display" "Rec.2100-PQ - Display" "ST2084-P3-D65 - Display"}}
+ addUserKnob {4 view +HIDDEN M {"ACES 2.0 - SDR 100 nits (Rec.709)" Un-tone-mapped "Video (colorimetric)" Raw}}
+ addUserKnob {22 render_btn l Render T "import nuke\nn = nuke.thisNode()\nwith n:\n    w = nuke.toNode('InternalWrite')\n    nuke.execute(w, int(nuke.root()\['first_frame'].value()), int(nuke.root()\['last_frame'].value()))\n" +STARTLINE}
+}
+ Input {
+  inputs 0
+  name Input1
+ }
+set N705d2000 [stack 0]
+push $N705d2000
+ OCIOv2Display {
+  colorspace {{12} "Display/sRGB - Display" "Display/Gamma 2.2 Rec.709 - Display" "Display/Display P3 - Display" "Display/Display P3 HDR - Display" "Display/Gamma 2.6 P3-D65 - Display" "Display/Rec.1886 Rec.709 - Display" "Display/Rec.2100-HLG - Display" "Display/Rec.2100-PQ - Display" "Display/ST2084-P3-D65 - Display" ACES/ACES2065-1 ACES/ACEScc ACES/ACEScct ACES/ACEScg ACES/ADX10 ACES/ADX16 "Input/Apple/Apple Log" "Input/Apple/Apple Log 2" "Input/Apple/Linear Apple Wide Gamut" "Input/ARRI/ARRI LogC3 (EI800)" "Input/ARRI/Linear ARRI Wide Gamut 3" "Input/ARRI/ARRI LogC4" "Input/ARRI/Linear ARRI Wide Gamut 4" "Input/BlackmagicDesign/BMDFilm WideGamut Gen5" "Input/BlackmagicDesign/Linear BMD WideGamut Gen5" "Input/BlackmagicDesign/DaVinci Intermediate WideGamut" "Input/BlackmagicDesign/Linear DaVinci WideGamut" "Input/Canon/CanonLog2 CinemaGamut D55" "Input/Canon/Linear CinemaGamut D55" "Input/Canon/CanonLog3 CinemaGamut D55" "Input/DJI/D-Log D-Gamut" "Input/DJI/Linear D-Gamut" "Input/Panasonic/V-Log V-Gamut" "Input/Panasonic/Linear V-Gamut" "Input/RED/Log3G10 REDWideGamutRGB" "Input/RED/Linear REDWideGamutRGB" "Input/Sony/S-Log3 S-Gamut3" "Input/Sony/S-Log3 S-Gamut3.Cine" "Input/Sony/Legacy/S-Log3 Venice S-Gamut3" "Input/Sony/Legacy/S-Log3 Venice S-Gamut3.Cine" "Input/Sony/Linear S-Gamut3" "Input/Sony/Linear S-Gamut3.Cine" "Input/Sony/Legacy/Linear Venice S-Gamut3" "Input/Sony/Legacy/Linear Venice S-Gamut3.Cine" "Utility/sRGB Encoded Rec.709 (sRGB)" "Utility/Gamma 1.8 Encoded Rec.709" "Utility/Gamma 2.2 Encoded Rec.709" "Utility/Gamma 2.4 Encoded Rec.709" "Utility/ITU/Camera Rec.709" "Utility/sRGB Encoded P3-D65" "Utility/Gamma 2.2 Encoded AdobeRGB" "Utility/sRGB Encoded AP1" "Utility/Gamma 2.2 Encoded AP1" "Utility/Linear AdobeRGB" "Utility/Linear P3-D65" "Utility/Linear Rec.2020" "Utility/Linear Rec.709 (sRGB)" Utility/Raw "Roles/aces_interchange (ACES2065-1)" "Roles/cie_xyz_d65_interchange (CIE XYZ-D65 - Display-referred)" "Roles/color_picking (sRGB Encoded Rec.709 (sRGB))" "Roles/color_timing (ACEScct)" "Roles/compositing_log (ACEScct)" "Roles/data (Raw)" "Roles/matte_paint (ACEScct)" "Roles/scene_linear (ACEScg)" "Roles/texture_paint (sRGB Encoded Rec.709 (sRGB))"}
+  display {{0} "sRGB - Display" "Display P3 - Display" "Display P3 HDR - Display" "Gamma 2.2 Rec.709 - Display" "Gamma 2.6 P3-D65 - Display" "Rec.1886 Rec.709 - Display" "Rec.2100-HLG - Display" "Rec.2100-PQ - Display" "ST2084-P3-D65 - Display"}
+  view {{0} "ACES 2.0 - SDR 100 nits (Rec.709)" Un-tone-mapped "Video (colorimetric)" Raw}
+  colorspace_name ACEScg
+  display_name "sRGB - Display"
+  view_name "ACES 2.0 - SDR 100 nits (Rec.709)"
+  name OCIOv2_Disp
+ }
+push $N705d2000
+ OCIOv2ColorSpace {
+  in_colorspace {{12} "Display/sRGB - Display" "Display/Gamma 2.2 Rec.709 - Display" "Display/Display P3 - Display" "Display/Display P3 HDR - Display" "Display/Gamma 2.6 P3-D65 - Display" "Display/Rec.1886 Rec.709 - Display" "Display/Rec.2100-HLG - Display" "Display/Rec.2100-PQ - Display" "Display/ST2084-P3-D65 - Display" ACES/ACES2065-1 ACES/ACEScc ACES/ACEScct ACES/ACEScg ACES/ADX10 ACES/ADX16 "Input/Apple/Apple Log" "Input/Apple/Apple Log 2" "Input/Apple/Linear Apple Wide Gamut" "Input/ARRI/ARRI LogC3 (EI800)" "Input/ARRI/Linear ARRI Wide Gamut 3" "Input/ARRI/ARRI LogC4" "Input/ARRI/Linear ARRI Wide Gamut 4" "Input/BlackmagicDesign/BMDFilm WideGamut Gen5" "Input/BlackmagicDesign/Linear BMD WideGamut Gen5" "Input/BlackmagicDesign/DaVinci Intermediate WideGamut" "Input/BlackmagicDesign/Linear DaVinci WideGamut" "Input/Canon/CanonLog2 CinemaGamut D55" "Input/Canon/Linear CinemaGamut D55" "Input/Canon/CanonLog3 CinemaGamut D55" "Input/DJI/D-Log D-Gamut" "Input/DJI/Linear D-Gamut" "Input/Panasonic/V-Log V-Gamut" "Input/Panasonic/Linear V-Gamut" "Input/RED/Log3G10 REDWideGamutRGB" "Input/RED/Linear REDWideGamutRGB" "Input/Sony/S-Log3 S-Gamut3" "Input/Sony/S-Log3 S-Gamut3.Cine" "Input/Sony/Legacy/S-Log3 Venice S-Gamut3" "Input/Sony/Legacy/S-Log3 Venice S-Gamut3.Cine" "Input/Sony/Linear S-Gamut3" "Input/Sony/Linear S-Gamut3.Cine" "Input/Sony/Legacy/Linear Venice S-Gamut3" "Input/Sony/Legacy/Linear Venice S-Gamut3.Cine" "Utility/sRGB Encoded Rec.709 (sRGB)" "Utility/Gamma 1.8 Encoded Rec.709" "Utility/Gamma 2.2 Encoded Rec.709" "Utility/Gamma 2.4 Encoded Rec.709" "Utility/ITU/Camera Rec.709" "Utility/sRGB Encoded P3-D65" "Utility/Gamma 2.2 Encoded AdobeRGB" "Utility/sRGB Encoded AP1" "Utility/Gamma 2.2 Encoded AP1" "Utility/Linear AdobeRGB" "Utility/Linear P3-D65" "Utility/Linear Rec.2020" "Utility/Linear Rec.709 (sRGB)" Utility/Raw "Roles/aces_interchange (ACES2065-1)" "Roles/cie_xyz_d65_interchange (CIE XYZ-D65 - Display-referred)" "Roles/color_picking (sRGB Encoded Rec.709 (sRGB))" "Roles/color_timing (ACEScct)" "Roles/compositing_log (ACEScct)" "Roles/data (Raw)" "Roles/matte_paint (ACEScct)" "Roles/scene_linear (ACEScg)" "Roles/texture_paint (sRGB Encoded Rec.709 (sRGB))" "Named Transforms/Apple Log - Curve" "Named Transforms/ARRI LogC3 - Curve (EI800)" "Named Transforms/ARRI LogC4 - Curve" "Named Transforms/BMDFilm Gen5 Log - Curve" "Named Transforms/DaVinci Intermediate Log - Curve" "Named Transforms/C-Log2 - Curve" "Named Transforms/C-Log3 - Curve" "Named Transforms/D-Log - Curve" "Named Transforms/V-Log - Curve" "Named Transforms/Log3G10 - Curve" "Named Transforms/S-Log3 - Curve" "Named Transforms/sRGB - Curve" "Named Transforms/Rec.1886 - Curve" "Named Transforms/Rec.709 - Curve" "Named Transforms/ST-2084 - Curve"}
+  out_colorspace {{12} "Display/sRGB - Display" "Display/Gamma 2.2 Rec.709 - Display" "Display/Display P3 - Display" "Display/Display P3 HDR - Display" "Display/Gamma 2.6 P3-D65 - Display" "Display/Rec.1886 Rec.709 - Display" "Display/Rec.2100-HLG - Display" "Display/Rec.2100-PQ - Display" "Display/ST2084-P3-D65 - Display" ACES/ACES2065-1 ACES/ACEScc ACES/ACEScct ACES/ACEScg ACES/ADX10 ACES/ADX16 "Input/Apple/Apple Log" "Input/Apple/Apple Log 2" "Input/Apple/Linear Apple Wide Gamut" "Input/ARRI/ARRI LogC3 (EI800)" "Input/ARRI/Linear ARRI Wide Gamut 3" "Input/ARRI/ARRI LogC4" "Input/ARRI/Linear ARRI Wide Gamut 4" "Input/BlackmagicDesign/BMDFilm WideGamut Gen5" "Input/BlackmagicDesign/Linear BMD WideGamut Gen5" "Input/BlackmagicDesign/DaVinci Intermediate WideGamut" "Input/BlackmagicDesign/Linear DaVinci WideGamut" "Input/Canon/CanonLog2 CinemaGamut D55" "Input/Canon/Linear CinemaGamut D55" "Input/Canon/CanonLog3 CinemaGamut D55" "Input/DJI/D-Log D-Gamut" "Input/DJI/Linear D-Gamut" "Input/Panasonic/V-Log V-Gamut" "Input/Panasonic/Linear V-Gamut" "Input/RED/Log3G10 REDWideGamutRGB" "Input/RED/Linear REDWideGamutRGB" "Input/Sony/S-Log3 S-Gamut3" "Input/Sony/S-Log3 S-Gamut3.Cine" "Input/Sony/Legacy/S-Log3 Venice S-Gamut3" "Input/Sony/Legacy/S-Log3 Venice S-Gamut3.Cine" "Input/Sony/Linear S-Gamut3" "Input/Sony/Linear S-Gamut3.Cine" "Input/Sony/Legacy/Linear Venice S-Gamut3" "Input/Sony/Legacy/Linear Venice S-Gamut3.Cine" "Utility/sRGB Encoded Rec.709 (sRGB)" "Utility/Gamma 1.8 Encoded Rec.709" "Utility/Gamma 2.2 Encoded Rec.709" "Utility/Gamma 2.4 Encoded Rec.709" "Utility/ITU/Camera Rec.709" "Utility/sRGB Encoded P3-D65" "Utility/Gamma 2.2 Encoded AdobeRGB" "Utility/sRGB Encoded AP1" "Utility/Gamma 2.2 Encoded AP1" "Utility/Linear AdobeRGB" "Utility/Linear P3-D65" "Utility/Linear Rec.2020" "Utility/Linear Rec.709 (sRGB)" Utility/Raw "Roles/aces_interchange (ACES2065-1)" "Roles/cie_xyz_d65_interchange (CIE XYZ-D65 - Display-referred)" "Roles/color_picking (sRGB Encoded Rec.709 (sRGB))" "Roles/color_timing (ACEScct)" "Roles/compositing_log (ACEScct)" "Roles/data (Raw)" "Roles/matte_paint (ACEScct)" "Roles/scene_linear (ACEScg)" "Roles/texture_paint (sRGB Encoded Rec.709 (sRGB))" "Named Transforms/Apple Log - Curve" "Named Transforms/ARRI LogC3 - Curve (EI800)" "Named Transforms/ARRI LogC4 - Curve" "Named Transforms/BMDFilm Gen5 Log - Curve" "Named Transforms/DaVinci Intermediate Log - Curve" "Named Transforms/C-Log2 - Curve" "Named Transforms/C-Log3 - Curve" "Named Transforms/D-Log - Curve" "Named Transforms/V-Log - Curve" "Named Transforms/Log3G10 - Curve" "Named Transforms/S-Log3 - Curve" "Named Transforms/sRGB - Curve" "Named Transforms/Rec.1886 - Curve" "Named Transforms/Rec.709 - Curve" "Named Transforms/ST-2084 - Curve"}
+  in_colorspace_name ACEScg
+  out_colorspace_name ACEScg
+  name OCIOv2_Out
+ }
+ Switch {
+  inputs 3
+  which 2
+  name ModeSwitch
+ }
+ Write {
+  file ./test.mov
+  raw true
+  file_type mov
+  mov64_format "mov (QuickTime / MOV)"
+  mov64_codec appr
+  mov_h264_codec_profile "High 4:2:0 8-bit"
+  mov64_pixel_format {{0}}
+  mov64_quality High
+  mov64_fast_start true
+  mov64_write_timecode true
+  mov64_gop_size 12
+  mov64_b_frames 0
+  mov64_bitrate 20000
+  mov64_bitrate_tolerance 4000000
+  mov64_quality_min 1
+  mov64_quality_max 3
+  checkHashOnRead false
+  name InternalWrite
+ }
+ Output {
+  name Output1
+ }
+end_group
+push $N93ebf800
+Viewer {
+ frame 677
+ frame_range 1-1317
+ name Viewer1
+ xpos -93
+ ypos 38
+}

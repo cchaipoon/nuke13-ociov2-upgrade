@@ -1,0 +1,12 @@
+build/
+deps/
+*.lnk
+Launch_Nuke13_OCIOv2.command
+launch_nuke13_ociov2.sh
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+dist/
+release/
+
